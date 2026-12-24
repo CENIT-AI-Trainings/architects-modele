@@ -1,0 +1,14 @@
+# Secrets: never in the repository
+.env
+*.key
+
+# My own tools: only on my machine
+my_tools/*
+!my_tools/README.md
+
+# Files that programs make
+__pycache__/
+*.pyc
+calls.txt
+repo_report.md
+*.zip

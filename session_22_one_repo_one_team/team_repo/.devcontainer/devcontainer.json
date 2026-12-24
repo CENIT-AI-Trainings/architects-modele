@@ -1,0 +1,20 @@
+{
+  "name": "CENIT AI Architects",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "pip3 install --user -r requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": {
+        "files.autoSave": "afterDelay",
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+  "secrets": {
+    "AI_API_KEY": {
+      "description": "OpenRouter key given by your CENIT trainer. Never write it in your code."
+    }
+  }
+}
