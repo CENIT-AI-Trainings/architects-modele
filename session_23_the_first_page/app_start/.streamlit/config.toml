@@ -1,0 +1,9 @@
+# Settings of the app. No secret here.
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
