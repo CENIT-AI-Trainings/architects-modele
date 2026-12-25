@@ -8,7 +8,7 @@ import glob
 import os
 import sys
 
-URL_OK = "https://openrouter.ai/api/v1/chat/completions"
+URL_OK = "https://passerelle-architects.cenit-ia.workers.dev/api/v1/chat/completions"
 MODEL_OK = "openai/gpt-4o-mini"
 problemes = []
 
@@ -27,7 +27,7 @@ def lire_cle():
     cle = os.environ.get("AI_API_KEY", "")
     if cle and cle != cle.strip():
         ko("La cle contient un espace ou un retour a la ligne en trop (le programme de l'eleve sera refuse : code 401)",
-           "Reenregistrer la cle en collant uniquement sk-or-..., sans espace avant ni apres.")
+           "Reenregistrer la cle en collant uniquement le code personnel (sk-or-cenit-...), sans espace avant ni apres.")
     if not cle and sys.platform == "win32":
         import winreg
         try:
@@ -103,7 +103,7 @@ def tester_appel(url, model, cle):
         )
     except requests.exceptions.SSLError:
         ko("Connexion securisee bloquee (SSL)",
-           "Le reseau filtre OpenRouter : essayer le partage de connexion d'un telephone.")
+           "Le reseau filtre la passerelle CENIT : essayer le partage de connexion d'un telephone.")
         return
     except requests.exceptions.ProxyError:
         ko("Un proxy bloque la connexion", "Essayer le partage de connexion d'un telephone.")
@@ -120,12 +120,12 @@ def tester_appel(url, model, cle):
     except requests.exceptions.RequestException as e:
         ko(f"Erreur reseau : {type(e).__name__}", "Envoyer ce nom au formateur.")
         return
-    codes = {400: "Nom du modele faux (MODEL) ou requete mal ecrite.", 401: "Cle refusee : la reenregistrer.", 402: "Plus de credit.",
+    codes = {400: "Nom du modele faux (MODEL) ou requete mal ecrite.", 401: "Cle refusee : la reenregistrer.", 402: "Limite du jour, budget de l'eleve ou credit CENIT : voir le formateur.",
              404: "Adresse ou modele faux.", 429: "Trop d'appels : attendre."}
     if r.status_code == 200:
         ok("L'IA a repondu : " + r.json()["choices"][0]["message"]["content"].strip())
     else:
-        ko(f"OpenRouter repond le code {r.status_code}", codes.get(r.status_code, "Erreur inattendue."))
+        ko(f"La passerelle repond le code {r.status_code}", codes.get(r.status_code, "Erreur inattendue."))
 
 
 def main():
@@ -133,9 +133,9 @@ def main():
     print("\n1. La cle")
     cle = lire_cle()
     if cle:
-        ok("Cle trouvee" + (" (format OpenRouter)" if cle.startswith("sk-or-") else ""))
-        if not cle.startswith("sk-or-"):
-            ko("La cle ne commence pas par sk-or-", "Reenregistrer la cle OpenRouter.")
+        ok("Cle trouvee" + (" (code personnel CENIT)" if cle.startswith("sk-or-cenit-") else ""))
+        if not cle.startswith("sk-or-cenit-"):
+            ko("La cle ne commence pas par sk-or-cenit-", "Mettre le code personnel de l'eleve dans le secret AI_API_KEY.")
     else:
         if os.environ.get("CODESPACES"):
             ko("Aucune cle AI_API_KEY dans ce codespace",
@@ -169,7 +169,7 @@ def main():
         model_ok = verifier_texte("MODEL", trouve.get("MODEL"), MODEL_OK)
         if "max_tokens" not in texte:
             print('  [CONSEIL] Ajouter "max_tokens": 200 dans data (cout limite).')
-        # La cle n'est envoyee qu'a l'adresse officielle d'OpenRouter, jamais a une adresse mal ecrite.
+        # La cle n'est envoyee qu'a l'adresse de la passerelle CENIT, jamais a une adresse mal ecrite.
         if cle and url_ok and trouve.get("MODEL"):
             tester_appel(URL_OK, trouve["MODEL"], cle)
         elif cle and (not url_ok or not model_ok):

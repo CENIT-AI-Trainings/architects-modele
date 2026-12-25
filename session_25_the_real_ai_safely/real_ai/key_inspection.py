@@ -12,7 +12,7 @@ from check_repo import git
 
 HERE = Path(__file__).resolve().parent
 SECRET = os.environ.get("AI_API_KEY", "").strip()
-PATTERNS = [r"sk-or-v\d+-\w{4,}", r"Bearer [\w-]{20,}", r"(?i)(api_?key|token|password)\s*=\s*[\"'][\w-]{16,}[\"']"]
+PATTERNS = [r"sk-or-v\d+-\w{4,}", r"sk-or-cenit-[\w-]{10,}", r"Bearer [\w-]{20,}", r"(?i)(api_?key|token|password)\s*=\s*[\"'][\w-]{16,}[\"']"]
 PICTURES = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 SKIP = {".git", ".venv", "__pycache__"}
 

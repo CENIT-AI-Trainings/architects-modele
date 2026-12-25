@@ -8,6 +8,7 @@ This repository is your workshop for the rest of the programme: one folder per s
 3. Run a program: `python session_08_api/first_call.py`
 
 ## Your AI key
+- Your key is personal: it works only with the CENIT gateway, and it has a limit each day and each month.
 - The key lives in a GitHub **secret** called `AI_API_KEY`. Your code reads it with `os.environ["AI_API_KEY"]`.
 - **Never** write the key in a file, a commit, a screenshot or a message.
 - Keep `"max_tokens": 200` in your requests: short answers, low cost.

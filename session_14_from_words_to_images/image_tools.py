@@ -9,7 +9,7 @@ import os
 import requests
 
 API_KEY = os.environ.get("AI_API_KEY", "").strip()   # never written here!
-IMAGE_URL = "https://openrouter.ai/api/v1/images"
+IMAGE_URL = "https://passerelle-architects.cenit-ia.workers.dev/api/v1/images"
 IMAGE_MODEL = "black-forest-labs/flux-3-image-klein"
 FOLDER = "images"
 LOG = os.path.join(FOLDER, "log.txt")   # one line for each image you paid for

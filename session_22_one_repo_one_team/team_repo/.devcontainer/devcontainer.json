@@ -14,7 +14,7 @@
   },
   "secrets": {
     "AI_API_KEY": {
-      "description": "OpenRouter key given by your CENIT trainer. Never write it in your code."
+      "description": "Personal key given by your CENIT trainer. Never write it in your code."
     }
   }
 }

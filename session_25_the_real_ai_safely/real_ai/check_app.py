@@ -98,7 +98,7 @@ def test_path():
             limits.append(connection.can_call())
         url, headers, data, timeout = seen[0]
         return (connection.API_KEY == "TEST-ONLY" and replies == ["A reply"] + [None] * 5 and len(counted) == 1
-                and limits == [True, True, False, False] and url.startswith("https://openrouter.ai/")
+                and limits == [True, True, False, False] and url.startswith("https://passerelle-architects.cenit-ia.workers.dev/")
                 and headers["Authorization"] == "Bearer TEST-ONLY" and "TEST-ONLY" not in str(data) and bool(timeout))
     finally:
         connection.requests.post = old_post

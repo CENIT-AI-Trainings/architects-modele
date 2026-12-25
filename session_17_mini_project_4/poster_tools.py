@@ -16,8 +16,8 @@ except ImportError:
     raise SystemExit("Pillow is missing. In the terminal: python -m pip install pillow")
 
 API_KEY = os.environ.get("AI_API_KEY", "").strip()   # never written here!
-CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
-IMAGE_URL = "https://openrouter.ai/api/v1/images"
+CHAT_URL = "https://passerelle-architects.cenit-ia.workers.dev/api/v1/chat/completions"
+IMAGE_URL = "https://passerelle-architects.cenit-ia.workers.dev/api/v1/images"
 MODEL = "openai/gpt-4o-mini"                         # it writes and it looks
 IMAGE_MODEL = "black-forest-labs/flux-3-image-klein"
 FOLDER = "posters"

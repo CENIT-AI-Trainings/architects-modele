@@ -8,7 +8,7 @@ import os
 import requests
 
 API_KEY = os.environ.get("AI_API_KEY", "").strip()   # never written here!
-API_URL = "https://openrouter.ai/api/v1/chat/completions"
+API_URL = "https://passerelle-architects.cenit-ia.workers.dev/api/v1/chat/completions"
 MODEL = "openai/gpt-4o-mini"
 LOG = "calls.txt"   # one line for each call you paid for
 MAX_CALLS = 20
